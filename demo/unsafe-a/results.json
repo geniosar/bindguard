@@ -1,0 +1,55 @@
+{
+  "baseline": {
+    "status": "COUNTEREXAMPLE",
+    "states": 52,
+    "truncated": false,
+    "counterexample": [
+      "restart physical; stopped analytics,control,physical",
+      "launch physical",
+      "ready physical",
+      "launch control",
+      "control open -> sim",
+      "control publish data from sim (expected physical)"
+    ],
+    "initial_connectivity": true,
+    "stable_connectivity_regression": false
+  },
+  "candidates_tested": 2,
+  "minimum_cardinality_fixes": [
+    {
+      "edits": [
+        [
+          "bound",
+          0
+        ]
+      ],
+      "result": {
+        "status": "NO_COUNTEREXAMPLE_IN_MODEL",
+        "states": 52,
+        "truncated": false,
+        "counterexample": null,
+        "initial_connectivity": true,
+        "stable_connectivity_regression": false
+      }
+    },
+    {
+      "edits": [
+        [
+          "remove_attach",
+          [
+            "sim_t",
+            "/dev/sensor"
+          ]
+        ]
+      ],
+      "result": {
+        "status": "NO_COUNTEREXAMPLE_IN_MODEL",
+        "states": 26,
+        "truncated": false,
+        "counterexample": null,
+        "initial_connectivity": true,
+        "stable_connectivity_regression": false
+      }
+    }
+  ]
+}

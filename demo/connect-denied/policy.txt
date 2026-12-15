@@ -1,0 +1,3 @@
+type ct;
+type pt;
+allow_attach pt /dev/p;

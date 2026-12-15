@@ -1,0 +1,232 @@
+{
+  "schema": "bindguard-host-report-v1",
+  "scope": "bounded declared structural model; no native QNX, deployment or millisecond guarantee",
+  "native_status": "UNKNOWN_UNVALIDATED",
+  "time_bound_ms": null,
+  "input_sha256": {
+    "slm.xml": "f80339b495797a6d482a90c413d4bc263b8e4e68cdc05b25927e4684b05b20ae",
+    "policy.txt": "2733f8295f9e5b5e07f2b0405927007dff6c9033870a4041fabddba19cc429e1",
+    "contracts.json": "37e43bcf437d1517bbaa9fd8dcbfbfc2b72e0a1f892df6b73aeb4b122c561e60"
+  },
+  "analyses": {
+    "steady": {
+      "states": 5,
+      "goal_states": 0,
+      "identity_safety": "NO_VIOLATION_IN_MODEL",
+      "identity_counterexample": null,
+      "strict_v11": {
+        "status": "NOT_INEVITABLE_IN_MODEL",
+        "states": 5,
+        "goal_states": 0,
+        "existential_states": 0,
+        "universal_states": 0,
+        "max_transitions": null,
+        "certificate_verified": false,
+        "counterexample": {
+          "kind": "deadlock",
+          "start_state": 0,
+          "prefix": [],
+          "suffix": [],
+          "cycle": [],
+          "states": [
+            0
+          ]
+        }
+      },
+      "fair_recovery": {
+        "original_clients": {
+          "recovery_states": 0,
+          "total_states": 5,
+          "all_original_states_recover": false,
+          "fair_avoiding_scc_count": 2,
+          "weak_fairness_of": [
+            "driver:p",
+            "slm:p"
+          ],
+          "arbitrary_idle_included": true,
+          "no_further_faults": true,
+          "max_transitions": null,
+          "time_bound_ms": null,
+          "hypothetical_client_change": false
+        },
+        "all_clients_hold_accepted": {
+          "recovery_states": 0,
+          "total_states": 5,
+          "all_original_states_recover": false,
+          "fair_avoiding_scc_count": 2,
+          "weak_fairness_of": [
+            "driver:p",
+            "slm:p"
+          ],
+          "arbitrary_idle_included": true,
+          "no_further_faults": true,
+          "max_transitions": null,
+          "time_bound_ms": null,
+          "hypothetical_client_change": true
+        }
+      },
+      "namespace_bridge": {
+        "all_clients_hold_accepted_equivalence_checked": true,
+        "seal_available_at_root": false
+      }
+    },
+    "cold_boot": {
+      "states": 72,
+      "goal_states": 0,
+      "identity_safety": "NO_VIOLATION_IN_MODEL",
+      "identity_counterexample": null,
+      "strict_v11": {
+        "status": "NOT_INEVITABLE_IN_MODEL",
+        "states": 72,
+        "goal_states": 0,
+        "existential_states": 0,
+        "universal_states": 0,
+        "max_transitions": null,
+        "certificate_verified": false,
+        "counterexample": {
+          "kind": "deadlock",
+          "start_state": 0,
+          "prefix": [],
+          "suffix": [
+            "launch c",
+            "ready c",
+            "launch d",
+            "ready d",
+            "launch p",
+            "attach p",
+            "ready p"
+          ],
+          "cycle": [],
+          "states": [
+            0,
+            1,
+            4,
+            11,
+            22,
+            36,
+            51,
+            62
+          ]
+        }
+      },
+      "fair_recovery": {
+        "original_clients": {
+          "recovery_states": 0,
+          "total_states": 72,
+          "all_original_states_recover": false,
+          "fair_avoiding_scc_count": 2,
+          "weak_fairness_of": [
+            "driver:p",
+            "slm:c",
+            "slm:d",
+            "slm:p"
+          ],
+          "arbitrary_idle_included": true,
+          "no_further_faults": true,
+          "max_transitions": null,
+          "time_bound_ms": null,
+          "hypothetical_client_change": false
+        },
+        "all_clients_hold_accepted": {
+          "recovery_states": 0,
+          "total_states": 72,
+          "all_original_states_recover": false,
+          "fair_avoiding_scc_count": 2,
+          "weak_fairness_of": [
+            "driver:p",
+            "slm:c",
+            "slm:d",
+            "slm:p"
+          ],
+          "arbitrary_idle_included": true,
+          "no_further_faults": true,
+          "max_transitions": null,
+          "time_bound_ms": null,
+          "hypothetical_client_change": true
+        }
+      },
+      "namespace_bridge": {
+        "all_clients_hold_accepted_equivalence_checked": true,
+        "seal_available_at_root": false
+      }
+    }
+  },
+  "effective_bounds": {
+    "max_faults": 1,
+    "max_states_per_root": 100000,
+    "candidate_limit": 256
+  },
+  "proposed_strict_contracts": {
+    "scope": "V10 structural bounded model; every original reachable state, no further faults, every modeled transition sequence until first joint goal, no idle/stutter; hypothetical application contract, not native timing or deployment approval",
+    "status": "RESEARCH_ONLY",
+    "baseline": {
+      "steady": {
+        "status": "NOT_INEVITABLE_IN_MODEL",
+        "states": 5,
+        "goal_states": 0,
+        "existential_states": 0,
+        "universal_states": 0,
+        "max_transitions": null,
+        "certificate_verified": false,
+        "counterexample": {
+          "kind": "deadlock",
+          "start_state": 0,
+          "prefix": [],
+          "suffix": [],
+          "cycle": [],
+          "states": [
+            0
+          ]
+        }
+      },
+      "cold_boot": {
+        "status": "NOT_INEVITABLE_IN_MODEL",
+        "states": 72,
+        "goal_states": 0,
+        "existential_states": 0,
+        "universal_states": 0,
+        "max_transitions": null,
+        "certificate_verified": false,
+        "counterexample": {
+          "kind": "deadlock",
+          "start_state": 0,
+          "prefix": [],
+          "suffix": [
+            "launch c",
+            "ready c",
+            "launch d",
+            "ready d",
+            "launch p",
+            "attach p",
+            "ready p"
+          ],
+          "cycle": [],
+          "states": [
+            0,
+            1,
+            4,
+            11,
+            22,
+            36,
+            51,
+            62
+          ]
+        }
+      }
+    },
+    "candidates_tested": 4,
+    "minimum_hold_contracts": [],
+    "synthesis_complete": true
+  },
+  "assumptions": [
+    "manually declared complete provider inventory; syntactic coverage is not source proof",
+    "declared guards are correctly implemented; actual FD identity is not inferred",
+    "supported exact-path static-policy registration and controlled restart semantics",
+    "all states reachable under the original bounded-fault model are checked",
+    "no new faults in the recovery suffix; joint goal is first-hit",
+    "strict V11 excludes idle and fairness; fair views explicitly assume owner justice",
+    "holds are proposed application behavior, not existing SLM configuration"
+  ],
+  "strict_original_model_pass": false,
+  "status": "RECOVERY_NOT_INEVITABLE_IN_MODEL"
+}

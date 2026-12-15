@@ -1,0 +1,323 @@
+{
+  "schema": "bindguard-host-report-v1",
+  "scope": "bounded declared structural model; no native QNX, deployment or millisecond guarantee",
+  "native_status": "UNKNOWN_UNVALIDATED",
+  "time_bound_ms": null,
+  "input_sha256": {
+    "slm.xml": "45e42c4ec2f99e4f4d7ebbf2bb22b154c19f406562f6d138f6dd89cdb008127e",
+    "policy.txt": "d7171ded2e89e920ab5bb2da5633c03c5ed9c7a4dcd21ed622259512703d0d33",
+    "contracts.json": "c38cb41488cc9ed32a5a4bd313b1f5c7a11ed1a3ff915ee2f85354083a425c06"
+  },
+  "analyses": {
+    "steady": {
+      "states": 52,
+      "goal_states": 3,
+      "identity_safety": "VIOLATION_IN_MODEL",
+      "identity_counterexample": {
+        "state_id": 14,
+        "events": [
+          "restart physical; stopped analytics,control,physical",
+          "launch physical",
+          "ready physical",
+          "launch control",
+          "control open -> sim"
+        ],
+        "violation": [
+          "control publish data from sim (expected physical)"
+        ]
+      },
+      "strict_v11": {
+        "status": "NOT_INEVITABLE_IN_MODEL",
+        "states": 52,
+        "goal_states": 3,
+        "existential_states": 52,
+        "universal_states": 8,
+        "max_transitions": null,
+        "certificate_verified": false,
+        "counterexample": {
+          "kind": "cycle",
+          "start_state": 1,
+          "prefix": [
+            "restart physical; stopped analytics,control,physical"
+          ],
+          "suffix": [
+            "launch physical",
+            "attach physical",
+            "ready physical",
+            "launch control",
+            "ready control",
+            "launch analytics"
+          ],
+          "cycle": [
+            "control open -> physical",
+            "control close physical"
+          ],
+          "states": [
+            1,
+            3,
+            5,
+            8,
+            12,
+            17,
+            25,
+            36
+          ]
+        }
+      },
+      "fair_recovery": {
+        "original_clients": {
+          "recovery_states": 52,
+          "total_states": 52,
+          "all_original_states_recover": true,
+          "fair_avoiding_scc_count": 0,
+          "weak_fairness_of": [
+            "client:control",
+            "driver:physical",
+            "slm:analytics",
+            "slm:control",
+            "slm:physical"
+          ],
+          "arbitrary_idle_included": true,
+          "no_further_faults": true,
+          "max_transitions": null,
+          "time_bound_ms": null,
+          "hypothetical_client_change": false
+        },
+        "all_clients_hold_accepted": {
+          "recovery_states": 52,
+          "total_states": 52,
+          "all_original_states_recover": true,
+          "fair_avoiding_scc_count": 0,
+          "weak_fairness_of": [
+            "client:control",
+            "driver:physical",
+            "slm:analytics",
+            "slm:control",
+            "slm:physical"
+          ],
+          "arbitrary_idle_included": true,
+          "no_further_faults": true,
+          "max_transitions": null,
+          "time_bound_ms": null,
+          "hypothetical_client_change": true
+        }
+      },
+      "namespace_bridge": {
+        "all_clients_hold_accepted_equivalence_checked": true,
+        "seal_available_at_root": true
+      }
+    },
+    "cold_boot": {
+      "states": 318,
+      "goal_states": 6,
+      "identity_safety": "VIOLATION_IN_MODEL",
+      "identity_counterexample": {
+        "state_id": 66,
+        "events": [
+          "launch physical",
+          "launch sim",
+          "attach sim",
+          "ready physical",
+          "launch control",
+          "control open -> sim"
+        ],
+        "violation": [
+          "control publish data from sim (expected physical)"
+        ]
+      },
+      "strict_v11": {
+        "status": "NOT_INEVITABLE_IN_MODEL",
+        "states": 318,
+        "goal_states": 6,
+        "existential_states": 318,
+        "universal_states": 15,
+        "max_transitions": null,
+        "certificate_verified": false,
+        "counterexample": {
+          "kind": "cycle",
+          "start_state": 0,
+          "prefix": [],
+          "suffix": [
+            "launch physical",
+            "attach physical",
+            "ready physical",
+            "launch control",
+            "ready control",
+            "launch analytics",
+            "ready analytics",
+            "launch sim",
+            "attach sim"
+          ],
+          "cycle": [
+            "control open -> physical",
+            "control close physical"
+          ],
+          "states": [
+            0,
+            1,
+            4,
+            10,
+            20,
+            34,
+            55,
+            82,
+            118,
+            164,
+            212
+          ]
+        }
+      },
+      "fair_recovery": {
+        "original_clients": {
+          "recovery_states": 318,
+          "total_states": 318,
+          "all_original_states_recover": true,
+          "fair_avoiding_scc_count": 0,
+          "weak_fairness_of": [
+            "client:control",
+            "driver:physical",
+            "driver:sim",
+            "slm:analytics",
+            "slm:control",
+            "slm:physical",
+            "slm:sim"
+          ],
+          "arbitrary_idle_included": true,
+          "no_further_faults": true,
+          "max_transitions": null,
+          "time_bound_ms": null,
+          "hypothetical_client_change": false
+        },
+        "all_clients_hold_accepted": {
+          "recovery_states": 318,
+          "total_states": 318,
+          "all_original_states_recover": true,
+          "fair_avoiding_scc_count": 0,
+          "weak_fairness_of": [
+            "client:control",
+            "driver:physical",
+            "driver:sim",
+            "slm:analytics",
+            "slm:control",
+            "slm:physical",
+            "slm:sim"
+          ],
+          "arbitrary_idle_included": true,
+          "no_further_faults": true,
+          "max_transitions": null,
+          "time_bound_ms": null,
+          "hypothetical_client_change": true
+        }
+      },
+      "namespace_bridge": {
+        "all_clients_hold_accepted_equivalence_checked": true,
+        "seal_available_at_root": false
+      }
+    }
+  },
+  "effective_bounds": {
+    "max_faults": 2,
+    "max_states_per_root": 100000,
+    "candidate_limit": 256
+  },
+  "proposed_strict_contracts": {
+    "scope": "V10 structural bounded model; every original reachable state, no further faults, every modeled transition sequence until first joint goal, no idle/stutter; hypothetical application contract, not native timing or deployment approval",
+    "status": "UNSAFE_BASELINE_NO_SYNTHESIS",
+    "baseline": {
+      "steady": {
+        "status": "NOT_INEVITABLE_IN_MODEL",
+        "states": 52,
+        "goal_states": 3,
+        "existential_states": 52,
+        "universal_states": 8,
+        "max_transitions": null,
+        "certificate_verified": false,
+        "counterexample": {
+          "kind": "cycle",
+          "start_state": 1,
+          "prefix": [
+            "restart physical; stopped analytics,control,physical"
+          ],
+          "suffix": [
+            "launch physical",
+            "attach physical",
+            "ready physical",
+            "launch control",
+            "ready control",
+            "launch analytics"
+          ],
+          "cycle": [
+            "control open -> physical",
+            "control close physical"
+          ],
+          "states": [
+            1,
+            3,
+            5,
+            8,
+            12,
+            17,
+            25,
+            36
+          ]
+        }
+      },
+      "cold_boot": {
+        "status": "NOT_INEVITABLE_IN_MODEL",
+        "states": 318,
+        "goal_states": 6,
+        "existential_states": 318,
+        "universal_states": 15,
+        "max_transitions": null,
+        "certificate_verified": false,
+        "counterexample": {
+          "kind": "cycle",
+          "start_state": 0,
+          "prefix": [],
+          "suffix": [
+            "launch physical",
+            "attach physical",
+            "ready physical",
+            "launch control",
+            "ready control",
+            "launch analytics",
+            "ready analytics",
+            "launch sim",
+            "attach sim"
+          ],
+          "cycle": [
+            "control open -> physical",
+            "control close physical"
+          ],
+          "states": [
+            0,
+            1,
+            4,
+            10,
+            20,
+            34,
+            55,
+            82,
+            118,
+            164,
+            212
+          ]
+        }
+      }
+    },
+    "candidates_tested": 0,
+    "minimum_hold_contracts": [],
+    "synthesis_complete": false
+  },
+  "assumptions": [
+    "manually declared complete provider inventory; syntactic coverage is not source proof",
+    "declared guards are correctly implemented; actual FD identity is not inferred",
+    "supported exact-path static-policy registration and controlled restart semantics",
+    "all states reachable under the original bounded-fault model are checked",
+    "no new faults in the recovery suffix; joint goal is first-hit",
+    "strict V11 excludes idle and fairness; fair views explicitly assume owner justice",
+    "holds are proposed application behavior, not existing SLM configuration"
+  ],
+  "strict_original_model_pass": false,
+  "status": "IDENTITY_VIOLATION_IN_MODEL"
+}

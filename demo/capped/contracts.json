@@ -1,0 +1,30 @@
+{
+  "providers": {
+    "p": {
+      "path": "/dev/p",
+      "flag": "default"
+    }
+  },
+  "clients": [
+    {
+      "component": "c",
+      "path": "/dev/p",
+      "expected": "p",
+      "guard": "none"
+    },
+    {
+      "component": "d",
+      "path": "/dev/p",
+      "expected": "p",
+      "guard": "none"
+    }
+  ],
+  "restart_targets": [
+    "p"
+  ],
+  "initial_registration": [
+    "p"
+  ],
+  "max_restarts": 1,
+  "max_states": 1
+}

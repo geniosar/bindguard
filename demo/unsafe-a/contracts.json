@@ -1,0 +1,31 @@
+{
+  "providers": {
+    "physical": {
+      "path": "/dev/sensor",
+      "flag": "before"
+    },
+    "sim": {
+      "path": "/dev/sensor",
+      "flag": "after",
+      "optional": true,
+      "allow_remove_attach": true
+    }
+  },
+  "clients": [
+    {
+      "component": "control",
+      "path": "/dev/sensor",
+      "expected": "physical",
+      "guard": "none"
+    }
+  ],
+  "restart_targets": [
+    "physical"
+  ],
+  "initial_registration": [
+    "physical",
+    "sim"
+  ],
+  "max_restarts": 2,
+  "max_states": 100000
+}

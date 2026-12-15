@@ -1,0 +1,18 @@
+<SLM:system>
+  <SLM:component name="p">
+    <SLM:command>/bin/p</SLM:command>
+    <SLM:type>pt</SLM:type>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:waitfor wait="pathname">/dev/p</SLM:waitfor>
+  </SLM:component>
+  <SLM:component name="c">
+    <SLM:command>/bin/c</SLM:command>
+    <SLM:type>ct</SLM:type>
+    <SLM:repair>restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="d">
+    <SLM:command>/bin/d</SLM:command>
+    <SLM:type>ct</SLM:type>
+    <SLM:repair>restart</SLM:repair>
+  </SLM:component>
+</SLM:system>

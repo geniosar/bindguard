@@ -1,0 +1,25 @@
+<SLM:system>
+  <SLM:component name="physical">
+    <SLM:command>/bin/physical</SLM:command>
+    <SLM:type>physical_t</SLM:type>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:waitfor wait="pathname">/dev/sensor</SLM:waitfor>
+  </SLM:component>
+  <SLM:component name="sim">
+    <SLM:command>/bin/sim</SLM:command>
+    <SLM:type>sim_t</SLM:type>
+    <SLM:repair>restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="control">
+    <SLM:command>/bin/control</SLM:command>
+    <SLM:type>control_t</SLM:type>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:depend state="session">physical</SLM:depend>
+  </SLM:component>
+  <SLM:component name="analytics">
+    <SLM:command>/bin/analytics</SLM:command>
+    <SLM:type>analytics_t</SLM:type>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:depend state="session">control</SLM:depend>
+  </SLM:component>
+</SLM:system>

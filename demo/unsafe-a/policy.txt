@@ -1,0 +1,8 @@
+type physical_t;
+type sim_t;
+type control_t;
+type analytics_t;
+allow_attach physical_t /dev/sensor;
+allow_attach sim_t /dev/sensor;
+allow control_t physical_t : channel connect;
+allow control_t sim_t : channel connect;

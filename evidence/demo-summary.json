@@ -1,0 +1,18 @@
+{
+  "two-clients": {
+    "exit_code": 1,
+    "status": "RECOVERY_NOT_INEVITABLE_IN_MODEL"
+  },
+  "connect-denied": {
+    "exit_code": 1,
+    "status": "RECOVERY_NOT_INEVITABLE_IN_MODEL"
+  },
+  "unsafe-a": {
+    "exit_code": 1,
+    "status": "IDENTITY_VIOLATION_IN_MODEL"
+  },
+  "capped": {
+    "exit_code": 2,
+    "status": "UNKNOWN_LIMIT"
+  }
+}

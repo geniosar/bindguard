@@ -1,0 +1,19 @@
+{
+  "schema": "bindguard-host-report-v1",
+  "scope": "bounded declared structural model; no native QNX, deployment or millisecond guarantee",
+  "native_status": "UNKNOWN_UNVALIDATED",
+  "time_bound_ms": null,
+  "input_sha256": {
+    "slm.xml": "f80339b495797a6d482a90c413d4bc263b8e4e68cdc05b25927e4684b05b20ae",
+    "policy.txt": "f26fb67aaf590fc018e46f1a985773989c3b91003ac03d8016f80d8fbeca6291",
+    "contracts.json": "fbb4d145043605224d685d36ca77df8ed4b9b3ca47f98ab198df6cc03efbb4d6"
+  },
+  "analyses": {},
+  "effective_bounds": {
+    "max_faults": 1,
+    "max_states_per_root": 1,
+    "candidate_limit": 256
+  },
+  "status": "UNKNOWN_LIMIT",
+  "reason": "Original reachability exceeded state cap"
+}

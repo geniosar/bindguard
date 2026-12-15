@@ -1,0 +1,4 @@
+type ct;
+type pt;
+allow_attach pt /dev/p;
+allow ct pt : channel connect;
